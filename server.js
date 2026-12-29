@@ -251,10 +251,10 @@ async function callText(stageName, messages) {
 // ── /api/review — SSE streaming ───────────────────────────────────────────────
 app.post('/api/review', rateLimit, async (req, res) => {
   const { content, weekKey } = req.body
-  if (!content?.trim()) return res.status(400).json({ error: 'no content' })
+  if (typeof content !== 'string' || !content.trim()) return res.status(400).json({ error: 'no content' })
 
   const prompt =
-`你是 Boss Tung 的人生合夥人。以下是本週（${weekKey || ''}）三個情報 Routine 的報告。
+`你是 Boss Tung 的人生合夥人。以下是本週（${typeof weekKey === 'string' ? weekKey : ''}）三個情報 Routine 的報告。
 
 執行【週六優化複盤】：
 
@@ -379,7 +379,7 @@ function parseJSON(text) {
 
 app.post('/api/oracle', rateLimit, async (req, res) => {
   const { question } = req.body
-  if (!question?.trim()) return res.status(400).json({ error: 'no question' })
+  if (typeof question !== 'string' || !question.trim()) return res.status(400).json({ error: 'no question' })
 
   res.setHeader('Content-Type', 'text/event-stream')
   res.setHeader('Cache-Control', 'no-cache')
